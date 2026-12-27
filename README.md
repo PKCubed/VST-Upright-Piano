@@ -25,7 +25,13 @@ This plugin runs as a 64-bit VST3 on Windows, Linux, and in the near future, Mac
 Right now, this plugin requires nearly 700MBs of memory while open, and 110MB of disk space.
 
 ## Installation Instructions
+1. Download the zip for your system from the [Releases page](../../releases) and unzip it.
+2. Copy `UprightPiano.vst3` into your VST3 folder:
+   - **Windows:** `C:\Program Files\Common Files\VST3`
+   - **Linux:** `~/.vst3` (create it if it doesn't exist)
+3. Rescan plugins in your music program. In FL Studio, that's Options > Manage plugins > Find installed plugins.
 
+Mac is coming soon. Full instructions are included in each download.
 
 
 ## Credits
