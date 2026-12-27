@@ -6,6 +6,7 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
+#include <memory>
 
 struct Smooth { float v = 0, t = 0, k = 1; void set(float x) { t = x; } void jump(float x) { v = t = x; } float next() { return v += (t - v) * k; } };
 
@@ -65,6 +66,8 @@ class Engine {
     struct Voice {
         const Region* r = nullptr; double pos = 0; float inc = 1, gain = 0, env = 0, envInc = 1, rel = 1, relMul = 1, lpL = 0, lpR = 0, lpK = 1, drift = 0, phase = 0, rate = 0; int key = -1; bool held = false, note = false, open = false; uint32_t age = 0, let = 0; float relWas = 1, heal = 0; bool going = false;
     } v[kVoices];
+    std::unique_ptr<Stream[]> streams{ new Stream[kVoices] };      // one for each voice: the part of its recording that is unpacked right now
+    Stream& stream(const Voice& x) { return streams[&x - v]; }
     const Bank& bank; double sr = 48000; float p[kParamCount]; Smooth tone, room, vol, bend; ToneEq eq; Reverb rev; Limiter limit; bool pedal = false; uint32_t clock = 0, seed = 7; int rr = 0; uint32_t turns[kNoises] = {}, when[kNoises] = {}; int crowd[kNoises] = {}; bool foot = false, quiet = false; uint32_t awake = 0; uint8_t turn[128] = {}; bool down[128] = {}; float tuneNow = 0; std::vector<float> small[2];     // small: the Mechanics sounds, kept apart so that Tone does not touch them
     float rnd() { seed = seed * 1664525u + 1013904223u; return (float)(seed >> 8) / 16777216.f * 2 - 1; }
     float relTime(int key, float t60) const { if (key >= 90) t60 = std::max(t60, 3.5f); /* top strings have no dampers */ else t60 *= 1.f + std::max(0, 60 - key) * .012f; return std::pow(10.f, -3.f / (t60 * (float)sr)); }
@@ -73,7 +76,7 @@ class Engine {
         const float m = p[kMechanics] / 100; const auto& all = bank.noises[kind]; if (m < .005f || all.empty()) return;
         crowd[kind] = clock - when[kind] < (uint32_t)(sr * .02) ? crowd[kind] + 1 : 1; when[kind] = clock; const int want = kind == kLift && key < 45 ? 36 : 72; const Region* r = nullptr;
         for (size_t i = 0; i < all.size(); ++i) { const Region& q = all[++turns[kind] % all.size()]; if (q.root == want) { r = &q; break; } }
-        if (!r) return; Voice& x = alloc(); x = Voice(); x.r = r; x.key = -1; x.age = clock; x.env = 1; x.inc = (float)(r->rate / sr * std::pow(2., (key - want) / 120. + rnd() * .05));
+        if (!r) return; Voice& x = alloc(); x = Voice(); x.r = r; stream(x).start(r); x.key = -1; x.age = clock; x.env = 1; x.inc = (float)(r->rate / sr * std::pow(2., (key - want) / 120. + rnd() * .05));
         x.gain = gain * m * std::pow(10.f, rnd() * .1f) / crowd[kind];
     }
     // The pedal is down if the host says so (CC 64) or the switch in the window is on
@@ -101,7 +104,7 @@ class Engine {
     }
     void knock(int key, float amount) {
         if (amount < .0001f || bank.knocks.empty()) return;
-        Voice& x = alloc(); x = Voice(); x.r = &bank.knocks[rr++ % bank.knocks.size()]; x.key = key; x.age = clock;
+        Voice& x = alloc(); x = Voice(); x.r = &bank.knocks[rr++ % bank.knocks.size()]; stream(x).start(x.r); x.key = key; x.age = clock;
         x.inc = (float)(x.r->rate / sr * std::pow(2., (key - 72) / 60. + rnd() * .04)); x.gain = amount; x.env = 1; 
     }
 public:
@@ -130,7 +133,7 @@ public:
             for (auto& x : v) if (x.r && x.note && x.held && x.key == key) { ++ringing; const float q = x.gain * x.rel / (1 + (clock - x.age) / (float)sr); if (q < low) { low = q; least = &x; } }
             if (ringing < 8) break; fadeOut(*least, 1.5f);
         }
-        Voice& x = alloc(); x = Voice(); x.r = r; x.key = key; x.note = x.held = x.open = true; x.age = clock;
+        Voice& x = alloc(); x = Voice(); x.r = r; stream(x).start(r); x.key = key; x.note = x.held = x.open = true; x.age = clock;
         const float cents = (key - r->root) * 100.f - r->cents * (1 - p[kTuning] / 100) + rnd() * 14.f * p[kDrift] / 100;
         x.inc = (float)(r->rate / sr * std::pow(2., cents / 1200.)); x.gain = strength(vel) * (felt ? kLoss : 1.f);
         const float at = p[kSoften] / 1000 * (float)sr; x.envInc = at < 1 ? 1.f : 1.f / at;
@@ -141,6 +144,15 @@ public:
         down[key] = true;
         const float k = p[kKnock] / 1000;   // the knob at 100 is what 10 was up to 0.10.2
         knock(key, k * (.25f + .75f * a)); noise(kTap, key, .12f * std::sqrt(strength(vel)));
+    }
+    // Unpack a little in every call, the most urgent notes first, so the notes of a chord do not all need it in the same instant.
+    // Whatever is still missing when it is needed gets unpacked on the spot, so this only spreads the work and never changes the sound.
+    void unpackAhead(uint32_t n) {
+        int playing = 0; for (auto& x : v) if (x.r && !stream(x).ends()) ++playing;
+        for (int todo = playing ? 1 + (int)(playing * std::min(n, 4096u) * 2 / Stream::kBlock) : 0; todo > 0; --todo) {
+            Voice* next = nullptr; float soon = 1e9f; for (auto& x : v) if (x.r && stream(x).space((uint32_t)x.pos)) { const float t = stream(x).left((uint32_t)x.pos) / x.inc; if (t < soon) { soon = t; next = &x; } }
+            if (!next) break; stream(*next).step((uint32_t)next->pos);
+        }
     }
     uint32_t instant() const { return (uint32_t)(sr * .05); }   // quicker than any finger can lift and strike again
     void letGo(Voice& x) { x.held = x.open = false; x.let = clock; x.relWas = x.heal > 0 ? x.heal : x.rel; x.heal = 0; x.relMul = relTime(x.key, p[kRelease]); }
@@ -161,16 +173,16 @@ public:
         else if (st == 0xB0 && (a == 120 || a == 123)) { foot = false; std::memset(down, 0, sizeof down); pedals(); for (auto& x : v) if (x.r && x.note) { if (a == 120) fadeOut(x, .015f); else if (x.held) letGo(x); } }
     }
     void render(float* L, float* R, uint32_t n) {
-        pedals();
+        pedals(); unpackAhead(n);
         const float hk = 1 - std::exp(-1 / (.004f * (float)sr)), dr = p[kDrift] / 100 * .011f;
         for (uint32_t i = 0; i < n; ++i) { L[i] = R[i] = 0; }
         if (small[0].size() < n) for (auto& q : small) q.resize(n); float *mL = small[0].data(), *mR = small[1].data(); std::fill_n(mL, n, 0.f); std::fill_n(mR, n, 0.f);
         const float b0 = bend.v; for (uint32_t i = 0; i < n; ++i) bend.next(); const float bs = n ? (bend.v - b0) / n : 0;
         for (auto& x : v) {
-            if (!x.r) continue; const int16_t* s = x.r->pcm.data(); const double end = x.r->frames; const bool own = x.r->kind >= 2; float *oL = own ? mL : L, *oR = own ? mR : R;
+            if (!x.r) continue; Stream& s = stream(x); const double end = x.r->frames; const bool own = x.r->kind >= 2; float *oL = own ? mL : L, *oR = own ? mR : R;
             for (uint32_t i = 0; i < n; ++i) {
                 if (x.pos >= end || x.rel < 1e-5f) { x.r = nullptr; break; }
-                const uint32_t k = (uint32_t)x.pos; const float f = (float)(x.pos - k); const int16_t* q = s + k * 2; float o[2];
+                const uint32_t k = (uint32_t)x.pos; const float f = (float)(x.pos - k); while (!s.ready(k)) s.step(k); const int16_t* q = s.at(k); float o[2];
                 for (int c = 0; c < 2; ++c) { const float a = k ? q[c - 2] : 0.f, b = q[c], d = q[c + 2], e = q[c + 4]; const float c1 = .5f * (d - a), c2 = a - 2.5f * b + 2 * d - .5f * e, c3 = .5f * (e - a) + 1.5f * (b - d); o[c] = (((c3 * f + c2) * f + c1) * f + b) * (1 / 32768.f); }
                 if (!x.held && x.note) x.rel *= x.relMul; else if (x.heal > 0) { x.rel += (x.heal - x.rel) * hk; if (x.heal - x.rel < 1e-4f) { x.rel = x.heal; x.heal = 0; } }
                 const float en = x.env >= 1 ? 1.f : x.env * x.env * (3 - 2 * x.env); if (x.env < 1) x.env = std::min(1.f, x.env + x.envInc);

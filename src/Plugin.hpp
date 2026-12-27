@@ -10,8 +10,8 @@ protected:
     const char* getLabel() const override { return "UprightPiano"; }
     const char* getDescription() const override { return "A real upright piano, recorded up close."; }
     const char* getMaker() const override { return "PK Cubed"; }
-    const char* getLicense() const override { return "Proprietary"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 0); }
+    const char* getLicense() const override { return "MIT"; }
+    uint32_t getVersion() const override { return d_version(1, 1, 0); }
     void initParameter(uint32_t i, Parameter& q) override {
         const ParamInfo& k = kParams[i]; q.hints = kParameterIsAutomatable | (i == kFelt ? kParameterIsBoolean | kParameterIsInteger : 0); q.name = k.name; q.symbol = k.symbol; q.unit = k.unit;
         q.ranges.def = k.def; q.ranges.min = k.min; q.ranges.max = k.max;

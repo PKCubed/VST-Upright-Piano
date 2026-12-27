@@ -19,19 +19,21 @@ I'm making this free and open source for anyone to use!
 - Sustain Pedal - Holds the notes until you release the pedal. The advantage of this control is that it plays the recorded sustain pedal noises (mechanics). In your DAW, you may want to link your MIDI pedal to this control and disable "Foot pedal controls note off".  
 
 ## Details
-This plugin runs as a 64-bit VST3 on Windows, Linux, and in the near future, Mac. It's been tested standalone and in FL Studio so far. I built it upon the DPF framework, which of course uses Pugl for windowing, and PlutoVG for graphics.
+This plugin runs as a 64-bit VST3 on Windows, Linux, and Mac, and also as an Audio Unit on Mac (for Logic and GarageBand). It's been tested standalone and in FL Studio so far. The Mac version is new and hasn't been tried in a music program yet. I built it upon the DPF framework, which of course uses Pugl for windowing, and PlutoVG for graphics.
 
 ## Requirements
-Right now, this plugin requires nearly 700MBs of memory while open, and 110MB of disk space.
+Right now, this plugin requires about 175MB of memory while open, and 110MB of disk space (about twice that on Mac, which gets both the VST3 and the Audio Unit).
 
 ## Installation Instructions
 1. Download the zip for your system from the [Releases page](../../releases) and unzip it.
-2. Copy `UprightPiano.vst3` into your VST3 folder:
+2. On Windows and Linux, copy the whole `UprightPiano.vst3` folder into your VST3 folder, replacing the older one if you have it:
    - **Windows:** `C:\Program Files\Common Files\VST3`
    - **Linux:** `~/.vst3` (create it if it doesn't exist)
+
+   On **Mac**, double-click `Install Upright Piano.pkg` instead. If macOS blocks it, go to System Settings > Privacy & Security and click "Open Anyway".
 3. Rescan plugins in your music program. In FL Studio, that's Options > Manage plugins > Find installed plugins.
 
-Mac is coming soon. Full instructions are included in each download.
+Full instructions are included in each download.
 
 
 ## Credits

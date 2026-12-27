@@ -6,6 +6,8 @@
 #include <thread>
 #define DR_FLAC_IMPLEMENTATION
 #define DR_FLAC_NO_STDIO
+#define DR_FLAC_NO_OGG
+#define DR_FLAC_NO_CRC
 #include "dr_flac.h"
 #include "Assets.hpp"
 #ifdef _WIN32
@@ -43,23 +45,26 @@ const Bank& sharedBank()
     static const Bank bank = [] {
         Bank b; std::memset(b.pick, 0, sizeof(b.pick));
 #ifdef BANK_IN_BUNDLE
-        const std::vector<uint8_t> file = bankData(); if (file.empty()) return b; const uint8_t* d = file.data();
+        static const std::vector<uint8_t> file = bankData(); if (file.empty()) return b; const uint8_t* d = file.data();
 #else
         const uint8_t* d = tf_bank;
 #endif
         uint32_t n; std::memcpy(&n, d + 4, 4); std::vector<Region> all(n);
-        // Unpacking is shared between a few threads, so the plugin opens quickly
+        // The work is shared between a few threads, so the plugin opens quickly
         std::atomic<uint32_t> next{0};
         auto work = [&] {
             for (uint32_t i; (i = next.fetch_add(1)) < n;) {
                 const uint8_t* e = d + 8 + 24 * i; Region& r = all[i]; uint32_t off, len;
                 r.kind = e[0]; r.root = e[1]; r.set = e[2]; r.group = e[16]; r.vel = e[17]; r.take = e[18];
                 std::memcpy(&r.cents, e + 4, 4); std::memcpy(&off, e + 8, 4); std::memcpy(&len, e + 12, 4);
-                unsigned ch = 0, sr = 0; drflac_uint64 fr = 0;
-                drflac_int16* p = drflac_open_memory_and_read_pcm_frames_s16(d + off, len, &ch, &sr, &fr, nullptr);
-                if (p == nullptr || ch != 2) { drflac_free(p, nullptr); r.frames = 0; continue; }
-                r.rate = sr; r.frames = (uint32_t)fr; r.pcm.reserve((fr + 4) * 2); r.pcm.assign(p, p + fr * 2); r.pcm.resize((fr + 4) * 2, 0);
-                drflac_free(p, nullptr);
+                r.frames = 0; r.data = d + off; r.size = len; drflac* f = drflac_open_memory(r.data, len, nullptr); if (!f) continue;
+                if (f->channels == 2 && f->totalPCMFrameCount > 0) {
+                    r.rate = f->sampleRate; r.frames = (uint32_t)f->totalPCMFrameCount; const uint32_t h = std::min(r.frames, Stream::kBlock);
+                    r.head.assign((size_t)(h + 4) * 2, 0); if (drflac_read_pcm_frames_s16(f, h, r.head.data()) != h) r.frames = 0;
+                    r.second = (uint32_t)(f->memoryStream.currentReadPos - f->bs.unalignedByteCount - DRFLAC_CACHE_L2_LINES_REMAINING(&f->bs) * sizeof(drflac_cache_t) - DRFLAC_CACHE_L1_BITS_REMAINING(&f->bs) / 8);
+                    if (r.frames > h && (r.second + 2 > len || r.data[r.second] != 0xFF || (r.data[r.second + 1] & 0xFE) != 0xF8)) r.frames = 0;   // every block starts with this mark
+                }
+                drflac_close(f); uint8_t sum = 0; for (uint32_t k = 0; k < len; k += 1024) sum ^= *(const volatile uint8_t*)(r.data + k); (void)sum;   // have it all read from disk now, not in the middle of a note
             }
         };
         std::vector<std::thread> crew; const unsigned extra = std::min(7u, std::max(1u, std::thread::hardware_concurrency()) - 1);
@@ -74,4 +79,23 @@ const Bank& sharedBank()
         return b;
     }();
     return bank;
+}
+
+// The unpacker's memory comes out of the Stream itself, and all of it is given back at once by the next start()
+struct Room {
+    static void* take(size_t n, void* u) { Stream* s = (Stream*)u; n = (n + 63) & ~(size_t)63; if (s->used + n > sizeof(s->room)) return nullptr; void* p = s->room + s->used; s->used += n; return p; }
+    static void* more(void*, size_t, void*) { return nullptr; }
+    static void drop(void*, void*) {}
+};
+void Stream::start(const Region* q) {
+    r = q; f = nullptr; used = 0; base = 0; from = std::min(r->frames, kBlock); done = from == r->frames; have = from + (done ? 4 : 0);
+    std::memcpy(pcm, r->head.data(), (size_t)have * 4);
+}
+void Stream::step(uint32_t k) {
+    if (done) return;
+    if (!f) { const drflac_allocation_callbacks c = { this, Room::take, Room::more, Room::drop }; f = drflac_open_memory(r->data, r->size, &c); if (drflac* d = (drflac*)f) { drflac__seek_to_byte(&d->bs, r->second); DRFLAC_ZERO_MEMORY(&d->currentFLACFrame, sizeof(d->currentFLACFrame)); d->currentPCMFrame = from; } }   // the first block is there already
+    const uint32_t cut = std::min(have, (k ? k - 1 : 0) - base); if (cut) { have -= cut; base += cut; std::memmove(pcm, pcm + (size_t)cut * 2, (size_t)have * 4); }
+    const uint32_t want = std::min(kBlock, r->frames - from); const uint32_t got = f ? (uint32_t)drflac_read_pcm_frames_s16((drflac*)f, want, pcm + (size_t)have * 2) : 0;
+    if (got < want) std::memset(pcm + (size_t)(have + got) * 2, 0, (size_t)(want - got) * 4);   // cannot happen with a sound file; silence then
+    have += want; from += want; if (from == r->frames) { std::memset(pcm + (size_t)have * 2, 0, 16); have += 4; done = true; }
 }

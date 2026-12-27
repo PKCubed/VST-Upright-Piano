@@ -20,14 +20,14 @@ Click the name or the PK logo to visit pkcubed.net.
 KNOBS  (drag up/down, Shift = fine, double-click = reset, mouse wheel works too)
 It opens in tune, with some room around it. For the bare recording: Tuning 100, Room 0.
 
-Knock    wood and hammer sound under each note, taken from your highest keys
+Knock    wood and hammer sound under each note, taken from the piano's highest keys
 Mechanics  the small sounds of the piano itself: keys landing, keys coming back up,
          and the two pedals
 Tone     darker / brighter (the room's light follows it)
 Soften   fades each note in
 Release  how fast notes die after you let go
 Drift    slow tape-like pitch wobble
-Tuning   0 = in tune with other instruments, 100 = your piano as recorded
+Tuning   0 = in tune with other instruments, 100 = the piano as recorded
 Room     extra reverb
 Volume
 
@@ -35,7 +35,9 @@ IF THE WINDOW MISBEHAVES
 Look for UprightPiano.log in the temporary folder (%TEMP% on Windows, /tmp on Linux, "open $TMPDIR" in Terminal on a Mac).
 It only lists window sizes and stays on your computer.
 
-CREDITS (the full licenses are in LICENSES.txt)
+LICENSE AND CREDITS (the full licenses are in LICENSES.txt)
+Copyright (c) 2026 PK Cubed. Free and open source: the code under MIT, the piano sounds under CC BY 4.0.
+Music you make with this plugin is yours. No credit needed.
 Built with DPF, (C) Filipe Coelho and contributors, and Pugl, (C) David Robillard. PlutoVG by Samuel Ugochukwu.
 Portions of this software are copyright (C) The FreeType Project (www.freetype.org). All rights reserved.
 dr_flac by David Reid. stb_truetype and stb_image by Sean Barrett. Fonts: Cardo by David J. Perry, Fira Sans by Mozilla and Telefonica.
