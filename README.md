@@ -21,13 +21,19 @@ Sustain Pedal - Holds the notes until you release the pedal. The advantage of th
 ## Details
 This plugin runs as a 64-bit VST3 on Windows, Linux, and in the near future, Mac. It's been tested standalone and in FL Studio so far. I built it upon the DPF framework, which of course uses Pugl for windowing, and PlutoVG for graphics.
 
-## Credits
-FreeType Project - Fonts (Cardo and Fira Sans)
-
-
 ## Requirements
 Right now, this plugin requires nearly 700MBs of memory while open, and 110MB of disk space.
 
 ## Installation Instructions
 
 
+
+## Credits
+FreeType Project - Fonts (Cardo and Fira Sans)
+
+## License
+- Code: MIT, see [LICENSE](LICENSE)
+- Recordings and samples: CC BY 4.0, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). You can use them for anything, including commercial work, as long as you credit PK Cubed.
+- Built with DPF, Pugl and PlutoVG. Portions of this software are copyright (C) The FreeType Project (www.freetype.org). Fonts: Cardo and Fira Sans. Their licenses are in [packaging/third-party-licenses.txt](packaging/third-party-licenses.txt).
+
+Music you make with this plugin is yours. No credit needed.
