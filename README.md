@@ -6,8 +6,8 @@ I sampled my family's upright piano. I recorded everything with my Zoom H5, incl
 I'm making this free and open source for anyone to use!
 
 ## Controls
-Knock - An adjustment of the amount of knocking samples to be added.
-Mechanics - The level of the mechanical sounds of the piano such as pedal and hammer movements and key taps
+Knock - An adjustment of the amount of hammer and wood knock is added under each note.
+Mechanics - The level of the mechanical sounds of the piano: key taps, key releases, and pedal noises
 Tone - just a brightness/darkness EQ placed on the piano, but not the mechanical sounds.
 Soften - This adds an attack time to the ADSR envelope of the sounds played
 Release - This is the release time of the ADSR envelope of the sounds. At 0.7s, it sounds the most natural to the actual dampers in the real piano.
@@ -17,10 +17,18 @@ Room - Introduces a nice room reverb to give the piano a space.
 Volume - Adjusts the overall output volume of the plugin.
 
 Quiet Pedal - Turning this on switches to the samples recorded with the quiet pedal on. These include recordings from above, and from behind the piano, as they have a very different sound.
-Sustain Pedal - This elongates the release of all played notes. It also adds sustain pedal noise, which you may want to link to your midi keyboard to actually achieve. Otherwise, you can just use long notes in your sequencer.
+Sustain Pedal - Holds the notes until you release the pedal. The advantage of this control is that it plays the recorded sustain pedal noises (mechanics). In your DAW, you may want to link your MIDI pedal to this control and disable "Foot pedal controls note off"
 
 ## Details
-This plugin runs as a 64-bit VST3 on Windows, Linux, and in the near future, Mac. It's been tested standalone and in FL Studio so far. I built it upon the DPF framework and PlutoVG for graphics.
+This plugin runs as a 64-bit VST3 on Windows, Linux, and in the near future, Mac. It's been tested standalone and in FL Studio so far. I built it upon the DPF framework, which of course uses Pugl for windowing, and PlutoVG for graphics.
+
+## Credits
+FreeType Project - Fonts (Cardo and Fira Sans)
+
 
 ## Requirements
-Right now, this plugin requires nearly 700MBs of memory while open.
+Right now, this plugin requires nearly 700MBs of memory while open, and 110MB of disk space.
+
+## Installation Instructions
+
+
