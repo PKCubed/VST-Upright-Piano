@@ -1,5 +1,4 @@
 # Upright Piano
-A VST3 plugin by PK Cubed
 
 I sampled my family's upright piano. I recorded everything with my Zoom H5, including different note intensities, different mic positions, using the quiet pedal to put felt in front of the strings, as well as the intimate sounds of the mechanics of the piano, and the sound of fingers tapping and hitting the keys.
 
