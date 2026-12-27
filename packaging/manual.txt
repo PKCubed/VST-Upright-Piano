@@ -36,7 +36,7 @@ Look for UprightPiano.log in the temporary folder (%TEMP% on Windows, /tmp on Li
 It only lists window sizes and stays on your computer.
 
 LICENSE AND CREDITS (the full licenses are in LICENSES.txt)
-Copyright (c) 2026 PK Cubed. Free and open source: the code under MIT, the piano sounds under CC BY 4.0.
+Copyright (c) 2026 PKCubed. Free and open source: the code under MIT, the piano sounds under CC BY 4.0.
 Music you make with this plugin is yours. No credit needed.
 Built with DPF, (C) Filipe Coelho and contributors, and Pugl, (C) David Robillard. PlutoVG by Samuel Ugochukwu.
 Portions of this software are copyright (C) The FreeType Project (www.freetype.org). All rights reserved.

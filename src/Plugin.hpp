@@ -9,7 +9,7 @@ public:
 protected:
     const char* getLabel() const override { return "UprightPiano"; }
     const char* getDescription() const override { return "A real upright piano, recorded up close."; }
-    const char* getMaker() const override { return "PK Cubed"; }
+    const char* getMaker() const override { return "PKCubed"; }
     const char* getLicense() const override { return "MIT"; }
     uint32_t getVersion() const override { return d_version(1, 1, 0); }
     void initParameter(uint32_t i, Parameter& q) override {

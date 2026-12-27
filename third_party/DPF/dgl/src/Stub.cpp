@@ -180,7 +180,7 @@ void SubWidget::PrivateData::display(uint, uint, double)
 
 void TopLevelWidget::PrivateData::display()
 {
-    // PK Cubed change: the original did nothing here, so a window that had been covered was never drawn again
+    // PKCubed change: the original did nothing here, so a window that had been covered was never drawn again
     if (selfw->pData->visible)
         self->onDisplay();
 }

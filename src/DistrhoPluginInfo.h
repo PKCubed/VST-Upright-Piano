@@ -1,7 +1,7 @@
 #pragma once
 // The brand and unique IDs (and the old names inside the URI and CLAP id) stay as they were: FL Studio uses them to
 // recognise the plugin, so projects made when it was called Twenty Feet still open.
-#define DISTRHO_PLUGIN_BRAND   "PK Cubed"
+#define DISTRHO_PLUGIN_BRAND   "PKCubed"
 #define DISTRHO_PLUGIN_NAME    "Upright Piano"
 #define DISTRHO_PLUGIN_URI     "urn:homemade:twenty-feet"
 #define DISTRHO_PLUGIN_CLAP_ID "homemade.twenty-feet"

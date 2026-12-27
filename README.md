@@ -41,7 +41,7 @@ FreeType Project - Fonts (Cardo and Fira Sans)
 
 ## License
 - Code: MIT, see [LICENSE](LICENSE)
-- Recordings and samples: CC BY 4.0, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). You can use them for anything, including commercial work, as long as you credit PK Cubed.
+- Recordings and samples: CC BY 4.0, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). You can use them for anything, including commercial work, as long as you credit PKCubed.
 - Built with DPF, Pugl and PlutoVG. Portions of this software are copyright (C) The FreeType Project (www.freetype.org). Fonts: Cardo and Fira Sans. Their licenses are in [packaging/third-party-licenses.txt](packaging/third-party-licenses.txt).
 
 Music you make with this plugin is yours. No credit needed.

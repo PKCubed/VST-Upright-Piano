@@ -1,4 +1,4 @@
-UPRIGHT PIANO @VERSION@  by PK Cubed  (Windows 64-bit, VST3)
+UPRIGHT PIANO @VERSION@  by PKCubed  (Windows 64-bit, VST3)
 
 INSTALL
 1. Close your music program.

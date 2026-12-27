@@ -98,7 +98,7 @@ protected:
         c.save(); c.clip(0, kHorizon, W, H - kHorizon); c.strokeWidth(1.3f); c.strokeColor(rgb(0x3A1C18, .55f)); c.beginPath(); for (int i = -16; i <= 16; ++i) { const float a = i + .5f; c.moveTo(cx + a * 27, kHorizon); c.lineTo(cx + a * 98, H); } c.stroke();
         c.translate(cx, kHorizon + 16); c.scale(1, .27f); c.beginPath(); c.circle(0, 0, 340); c.fillPaint(c.radialGradient(0, 0, 10, 335, rgb(0xFBD98A, .14f + .28f * glow), rgb(0xFBD98A, 0))); c.fill(); c.restore();
     }
-    // PK Cubed: PK with a raised 3, right edge at x, sitting on the line y
+    // PKCubed: PK with a raised 3, right edge at x, sitting on the line y
     void logo(Canvas& c, float x, float y, float size) {
         c.font(title, size * .62f, false); const float w3 = c.width("3"); c.text(x - w3, y - size * .40f, "3");
         c.font(title, size, false); c.text(x - w3 - size * .03f - c.width("PK"), y, "PK");
