@@ -1,0 +1,222 @@
+[
+ {
+  "name": "C1",
+  "midi": 24,
+  "start": 8.56,
+  "end": 28.1,
+  "cents": -25.0,
+  "file": "024_C1.flac",
+  "gain_db": 27.5,
+  "seconds": 19.5
+ },
+ {
+  "name": "E1",
+  "midi": 28,
+  "start": 28.25,
+  "end": 44.65,
+  "cents": -39.8,
+  "file": "028_E1.flac",
+  "gain_db": 25.6,
+  "seconds": 16.36
+ },
+ {
+  "name": "G#1",
+  "midi": 32,
+  "start": 50.7,
+  "end": 69.95,
+  "cents": -26.8,
+  "file": "032_Gs1.flac",
+  "gain_db": 24.3,
+  "seconds": 19.2
+ },
+ {
+  "name": "C2",
+  "midi": 36,
+  "start": 70.1,
+  "end": 84,
+  "cents": -26.0,
+  "file": "036_C2.flac",
+  "gain_db": 23.7,
+  "seconds": 13.85
+ },
+ {
+  "name": "E2",
+  "midi": 40,
+  "start": 94.77,
+  "end": 110.9,
+  "cents": -19.4,
+  "file": "040_E2.flac",
+  "gain_db": 27.8,
+  "seconds": 16.08
+ },
+ {
+  "name": "G#2",
+  "midi": 44,
+  "start": 116.09,
+  "end": 134.3,
+  "cents": -22.4,
+  "file": "044_Gs2.flac",
+  "gain_db": 26.1,
+  "seconds": 18.16
+ },
+ {
+  "name": "C3",
+  "midi": 48,
+  "start": 134.48,
+  "end": 147.8,
+  "cents": -19.5,
+  "file": "048_C3.flac",
+  "gain_db": 28.8,
+  "seconds": 13.27
+ },
+ {
+  "name": "E3",
+  "midi": 52,
+  "start": 147.91,
+  "end": 166.95,
+  "cents": -16.1,
+  "file": "052_E3.flac",
+  "gain_db": 24.6,
+  "seconds": 18.99
+ },
+ {
+  "name": "G#3",
+  "midi": 56,
+  "start": 185.59,
+  "end": 204.65,
+  "cents": -14.0,
+  "file": "056_Gs3.flac",
+  "gain_db": 21.6,
+  "seconds": 14.3
+ },
+ {
+  "name": "C4",
+  "midi": 60,
+  "start": 204.8,
+  "end": 218.8,
+  "cents": -18.3,
+  "file": "060_C4.flac",
+  "gain_db": 25.1,
+  "seconds": 13.95
+ },
+ {
+  "name": "E4",
+  "midi": 64,
+  "start": 240.19,
+  "end": 250.3,
+  "cents": -16.0,
+  "file": "064_E4.flac",
+  "gain_db": 30.3,
+  "seconds": 10.07
+ },
+ {
+  "name": "G#4",
+  "midi": 68,
+  "start": 252.41,
+  "end": 262.9,
+  "cents": -10.2,
+  "file": "068_Gs4.flac",
+  "gain_db": 30.2,
+  "seconds": 10.45
+ },
+ {
+  "name": "C5",
+  "midi": 72,
+  "start": 270.13,
+  "end": 283.4,
+  "cents": -15.1,
+  "file": "072_C5.flac",
+  "gain_db": 27.0,
+  "seconds": 11.3
+ },
+ {
+  "name": "E5",
+  "midi": 76,
+  "start": 283.54,
+  "end": 294.5,
+  "cents": -21.0,
+  "file": "076_E5.flac",
+  "gain_db": 31.8,
+  "seconds": 10.91
+ },
+ {
+  "name": "G#5",
+  "midi": 80,
+  "start": 294.65,
+  "end": 303.85,
+  "cents": -16.7,
+  "file": "080_Gs5.flac",
+  "gain_db": 29.2,
+  "seconds": 9.16
+ },
+ {
+  "name": "C6",
+  "midi": 84,
+  "start": 304.02,
+  "end": 311.7,
+  "cents": -15.9,
+  "file": "084_C6.flac",
+  "gain_db": 27.1,
+  "seconds": 5.3
+ },
+ {
+  "name": "E6",
+  "midi": 88,
+  "start": 311.82,
+  "end": 317.8,
+  "cents": -28.6,
+  "file": "088_E6.flac",
+  "gain_db": 28.4,
+  "seconds": 5.94
+ },
+ {
+  "name": "G#6",
+  "midi": 92,
+  "start": 319.19,
+  "end": 325,
+  "cents": -9.1,
+  "file": "092_Gs6.flac",
+  "gain_db": 26.0,
+  "seconds": 5.77
+ },
+ {
+  "name": "C7",
+  "midi": 96,
+  "start": 326.69,
+  "end": 334.6,
+  "cents": -21.0,
+  "file": "096_C7.flac",
+  "gain_db": 27.8,
+  "seconds": 7.86
+ },
+ {
+  "name": "E7",
+  "midi": 100,
+  "start": 334.81,
+  "end": 341.6,
+  "cents": -18.1,
+  "file": "100_E7.flac",
+  "gain_db": 27.9,
+  "seconds": 6.75
+ },
+ {
+  "name": "G#7",
+  "midi": 104,
+  "start": 341.74,
+  "end": 348.25,
+  "cents": -8.6,
+  "file": "104_Gs7.flac",
+  "gain_db": 28.0,
+  "seconds": 6.46
+ },
+ {
+  "name": "C8",
+  "midi": 108,
+  "start": 348.39,
+  "end": 353.9,
+  "cents": 6.8,
+  "file": "108_C8.flac",
+  "gain_db": 26.0,
+  "seconds": 5.46
+ }
+]

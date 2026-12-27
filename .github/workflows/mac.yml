@@ -1,0 +1,27 @@
+# Builds and checks the Mac version on one of GitHub's Macs. Start it from the Actions tab ("Run workflow"). The result is under Artifacts.
+name: Mac
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m venv .venv && .venv/bin/pip install -q numpy scipy soundfile pedalboard mido
+      - run: scripts/make-bank.sh
+      - run: scripts/build-mac.sh
+      - run: scripts/package-mac.sh
+      - run: .venv/bin/python tests/engine_test.py
+      - run: .venv/bin/python tests/vst3_test.py
+      - name: Install it and let Apple's own checker try the Audio Unit
+        run: |
+          sudo installer -pkg "dist/mac/Upright Piano/Install Upright Piano.pkg" -target /
+          ls -d /Library/Audio/Plug-Ins/VST3/UprightPiano.vst3 /Library/Audio/Plug-Ins/Components/UprightPiano.component
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumu TwFt Hmmd
+      - name: Picture of the window
+        run: .venv/bin/python tests/mac_window.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: Upright Piano for Mac, path: "dist/*.zip\ndist/*.png" }

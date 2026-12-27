@@ -1,0 +1,360 @@
+[
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 5.768,
+  "low": 0,
+  "out": "release_01.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 12.415,
+  "low": 0,
+  "out": "release_02.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 18.19,
+  "low": 0,
+  "out": "release_03.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 25.285,
+  "low": 0,
+  "out": "release_04.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 37.578,
+  "low": 0,
+  "out": "release_05.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 40.54,
+  "low": 0,
+  "out": "release_06.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 47.1,
+  "low": 0,
+  "out": "release_07.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 69.59,
+  "low": 1,
+  "out": "release_08_low.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 74.965,
+  "low": 1,
+  "out": "release_09_low.flac"
+ },
+ {
+  "kind": "release",
+  "file": "Key Releases.flac",
+  "at": 79.5,
+  "low": 1,
+  "out": "release_10_low.flac"
+ },
+ {
+  "kind": "down",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 23.51,
+  "out": "down_01.flac"
+ },
+ {
+  "kind": "down",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 31.66,
+  "out": "down_02.flac"
+ },
+ {
+  "kind": "down",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 40.26,
+  "out": "down_03.flac"
+ },
+ {
+  "kind": "down",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 46.81,
+  "out": "down_04.flac"
+ },
+ {
+  "kind": "down",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 55.35,
+  "out": "down_05.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 18.36,
+  "out": "up_01.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 28.39,
+  "out": "up_02.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 35.78,
+  "out": "up_03.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 43.38,
+  "out": "up_04.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 50.87,
+  "out": "up_05.flac"
+ },
+ {
+  "kind": "up",
+  "file": "Sustain Pedal (Start at 20 sec).flac",
+  "at": 59.75,
+  "out": "up_06.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 2.8,
+  "out": "tap_01.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 4.85,
+  "out": "tap_02.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 7.33,
+  "out": "tap_03.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 9.9,
+  "out": "tap_04.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 17.42,
+  "out": "tap_05.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 23.28,
+  "out": "tap_06.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 25.75,
+  "out": "tap_07.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 29.07,
+  "out": "tap_08.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 31.78,
+  "out": "tap_09.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 37.12,
+  "out": "tap_10.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 39.6,
+  "out": "tap_11.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 43.33,
+  "out": "tap_12.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 45.88,
+  "out": "tap_13.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 53.08,
+  "out": "tap_14.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 57.31,
+  "out": "tap_15.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 60.27,
+  "out": "tap_16.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 67.92,
+  "out": "tap_17.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 71.14,
+  "out": "tap_18.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 74.33,
+  "out": "tap_19.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 77.66,
+  "out": "tap_20.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 81.57,
+  "out": "tap_21.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 88.79,
+  "out": "tap_22.flac"
+ },
+ {
+  "kind": "tap",
+  "file": "Key Taps.flac",
+  "at": 91.6,
+  "out": "tap_23.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 5.65,
+  "out": "quiet_down_01.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 17.6,
+  "out": "quiet_down_02.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 24.1,
+  "out": "quiet_down_03.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 30.55,
+  "out": "quiet_down_04.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 36.85,
+  "out": "quiet_down_05.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 44.0,
+  "out": "quiet_down_06.flac"
+ },
+ {
+  "kind": "quiet_down",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 51.8,
+  "out": "quiet_down_07.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 8.66,
+  "out": "quiet_up_01.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 14.34,
+  "out": "quiet_up_02.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 20.76,
+  "out": "quiet_up_03.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 27.22,
+  "out": "quiet_up_04.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 33.8,
+  "out": "quiet_up_05.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 40.12,
+  "out": "quiet_up_06.flac"
+ },
+ {
+  "kind": "quiet_up",
+  "file": "Quiet Pedal Sounds.flac",
+  "at": 55.3,
+  "out": "quiet_up_07.flac"
+ }
+]

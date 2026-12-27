@@ -1,0 +1,41 @@
+SOUND
+Every recorded press has the velocity it was really played at, and each key you play
+uses the closest one. Repeats alternate between similar presses.
+With the sustain pedal down, hitting a key again adds to what is already ringing.
+
+The "Quiet pedal" switch in front of the piano plays separate recordings made with
+the quiet pedal (felt) down. It changes the notes you play next, not those already ringing.
+"Top" and "Behind" choose between two of those: recorded through the top opening of the
+piano, or from behind it.
+
+The "Sustain pedal" switch holds the pedal down. A real sustain pedal works by itself in most programs. FL Studio
+keeps it to itself, so there you link it to the switch:
+ 1. Options > MIDI settings: untick "Foot pedal controls note off".
+ 2. Click the "Sustain pedal" switch once, then choose Tools > Last tweaked > Link to controller.
+ 3. Press your pedal, and click Accept if the window is still open.
+FL Studio saves this link with the project. Save a project as a template to have it in new songs.
+
+Click the name or the PK logo to visit pkcubed.net.
+
+KNOBS  (drag up/down, Shift = fine, double-click = reset, mouse wheel works too)
+It opens in tune, with some room around it. For the bare recording: Tuning 100, Room 0.
+
+Knock    wood and hammer sound under each note, taken from your highest keys
+Mechanics  the small sounds of the piano itself: keys landing, keys coming back up,
+         and the two pedals
+Tone     darker / brighter (the room's light follows it)
+Soften   fades each note in
+Release  how fast notes die after you let go
+Drift    slow tape-like pitch wobble
+Tuning   0 = in tune with other instruments, 100 = your piano as recorded
+Room     extra reverb
+Volume
+
+IF THE WINDOW MISBEHAVES
+Look for UprightPiano.log in the temporary folder (%TEMP% on Windows, /tmp on Linux, "open $TMPDIR" in Terminal on a Mac).
+It only lists window sizes and stays on your computer.
+
+CREDITS (the full licenses are in LICENSES.txt)
+Built with DPF, (C) Filipe Coelho and contributors, and Pugl, (C) David Robillard. PlutoVG by Samuel Ugochukwu.
+Portions of this software are copyright (C) The FreeType Project (www.freetype.org). All rights reserved.
+dr_flac by David Reid. stb_truetype and stb_image by Sean Barrett. Fonts: Cardo by David J. Perry, Fira Sans by Mozilla and Telefonica.
