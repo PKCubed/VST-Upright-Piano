@@ -4,6 +4,8 @@ I sampled my family's upright piano. I recorded everything with my Zoom H5, incl
 
 I'm making this free and open source for anyone to use!
 
+<img width="908" height="545" alt="image" src="https://github.com/user-attachments/assets/4993c457-84fc-4d28-a447-9c7bd20abd82" />
+
 ## Controls
 - Knock - An adjustment of the amount of hammer and wood knock is added under each note.  
 - Mechanics - The level of the mechanical sounds of the piano: key taps, key releases, and pedal noises.  
